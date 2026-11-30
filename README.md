@@ -51,44 +51,11 @@ Template bersama (`header.php`, `sidebar.php`, `footer.php`):
 
 ![Kode router](screenshots/11-router-kode.png)
 
-Pengujian routing:
-
-| Pengujian | Hasil yang diharapkan | Screenshot |
-|---|---|---|
-| `/lab10_php_oop/artikel/index` | Daftar artikel tampil | ![](screenshots/12-route-artikel-index.png) |
-| `/lab10_php_oop/artikel/tambah` | Form tambah tampil | ![](screenshots/13-route-artikel-tambah.png) |
-| `/lab10_php_oop/artikel/ubah?id=1` | Form ubah terisi data | ![](screenshots/14-route-artikel-ubah.png) |
-| `/lab10_php_oop/admin/rahasia` | Pesan 404 | ![](screenshots/15-route-404.png) |
-
 ### 9 Tugas Integrasi Utama: CRUD
 Seluruh operasi CRUD berjalan melalui class `Form` dan `Database`, template bersama, serta routing whitelist.
-
-| Operasi | Screenshot |
-|---|---|
-| Create (tambah artikel) | ![](screenshots/16-crud-create.png) |
-| Read (daftar artikel) | ![](screenshots/17-crud-read.png) |
-| Update (ubah artikel) | ![](screenshots/18-crud-update.png) |
-| Delete (hapus artikel) | ![](screenshots/19-crud-delete.png) |
-| Validasi gagal (data input tetap) | ![](screenshots/20-crud-validasi.png) |
-| Modul kategori | ![](screenshots/21-kategori.png) |
 
 ### 10 Latihan Pengayaan
 - **A.** `produk.php`: class `Produk` (kode, nama, harga, stok) dengan visibility private dan method `ubahHarga()`, `tambahStok()`, `tampilkanInfo()`.
 - **B.** Form artikel (judul, kategori, status, tag, isi) dengan validasi server-side dan data input yang tetap tampil saat terjadi kesalahan.
 - **C.** Method artikel pada `Database` (baca, insert, update, delete) dengan prepared statement; diuji dengan tanda kutip dan karakter khusus.
 - **D.** Modul kategori (index, tambah, ubah) pada whitelist, menu kategori pada sidebar, dan route tidak valid menghasilkan 404.
-
-## 11. Kendala dan Solusi
-| No | Kendala | Penyebab | Solusi |
-|---|---|---|---|
-| 1 | (isi kendala yang Anda temui) | | |
-| 2 | | | |
-
-Contoh kendala yang umum:
-
-| Gejala | Penyebab | Solusi |
-|---|---|---|
-| `Class not found` | File class belum dimuat/path salah | Periksa `require_once` dan gunakan `__DIR__` |
-| 404 dari Apache pada URL `/artikel/index` | `mod_rewrite`/`AllowOverride`/`RewriteBase` belum sesuai | Aktifkan `mod_rewrite`, set `AllowOverride All`, sesuaikan `RewriteBase` |
-| Koneksi database gagal | `config.php` salah atau MySQL mati | Periksa kredensial dan service MySQL |
-| CSS tidak tampil | Path aset salah | Gunakan path absolut `/lab10_php_oop/assets/style.css` |
