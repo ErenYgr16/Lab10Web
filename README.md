@@ -1,10 +1,5 @@
 # Lab10Web - Praktikum 10 dan 11: PHP OOP, Framework Modular, dan Autentikasi
 
-Nama : (isi nama)
-NIM  : (isi NIM)
-Kelas: (isi kelas)
-Mata Kuliah: Pemrograman Web
-
 ## 1. Deskripsi Project
 Project ini merupakan hasil Praktikum 10 yang membahas PHP OOP: class, object, class library (`Form` dan `Database`), serta kerangka aplikasi modular dengan front controller, routing whitelist, template bersama, dan URL rewrite melalui `.htaccess`. Aplikasi CRUD yang dibuat adalah **Artikel** dan **Kategori**.
 
@@ -161,26 +156,11 @@ Pengujian routing:
 ### 8.8 Tugas Integrasi Utama: CRUD
 Seluruh operasi CRUD berjalan melalui class `Form` dan `Database`, template bersama, serta routing whitelist.
 
-| Operasi | Screenshot |
-|---|---|
-| Create (tambah artikel) | ![](screenshots/16-crud-create.png) |
-| Read (daftar artikel) | ![](screenshots/17-crud-read.png) |
-| Update (ubah artikel) | ![](screenshots/18-crud-update.png) |
-| Delete (hapus artikel) | ![](screenshots/19-crud-delete.png) |
-| Validasi gagal (data input tetap) | ![](screenshots/20-crud-validasi.png) |
-| Modul kategori | ![](screenshots/21-kategori.png) |
-
 ### 8.9 Latihan Pengayaan
 - **A.** `produk.php`: class `Produk` (kode, nama, harga, stok) dengan visibility private dan method `ubahHarga()`, `tambahStok()`, `tampilkanInfo()`.
 - **B.** Form artikel (judul, kategori, status, tag, isi) dengan validasi server-side dan data input yang tetap tampil saat terjadi kesalahan.
 - **C.** Method artikel pada `Database` (baca, insert, update, delete) dengan prepared statement; diuji dengan tanda kutip dan karakter khusus.
 - **D.** Modul kategori (index, tambah, ubah) pada whitelist, menu kategori pada sidebar, dan route tidak valid menghasilkan 404.
-
-## 9. Kendala dan Solusi
-| No | Kendala | Penyebab | Solusi |
-|---|---|---|---|
-| 1 | (isi kendala yang Anda temui) | | |
-| 2 | | | |
 
 Contoh kendala yang umum:
 
@@ -190,9 +170,6 @@ Contoh kendala yang umum:
 | 404 dari Apache pada URL `/artikel/index` | `mod_rewrite`/`AllowOverride`/`RewriteBase` belum sesuai | Aktifkan `mod_rewrite`, set `AllowOverride All`, sesuaikan `RewriteBase` |
 | Koneksi database gagal | `config.php` salah atau MySQL mati | Periksa kredensial dan service MySQL |
 | CSS tidak tampil | Path aset salah | Gunakan path absolut `/lab10_php_oop/assets/style.css` |
-
-## 10. Kesimpulan
-(Tuliskan kesimpulan singkat: manfaat OOP dan class library, peran front controller dan whitelist routing, serta pentingnya prepared statement.)
 
 
 ---
@@ -275,23 +252,22 @@ Form registrasi publik tidak menyediakan pilihan role; `registerUser()` selalu m
 4. Buka `http://localhost/lab10_php_oop/auth/register`.
 
 ## 11.6 Pengujian
-| No | Skenario | Hasil yang diharapkan | Hasil uji | Screenshot |
+| No | Skenario | Hasil yang diharapkan | Hasil uji 
 |---|---|---|---|---|
-| 1 | Akses `/auth/register` | Form registrasi tampil | Sesuai | ![](screenshots/p11-02-registrasi-form.png) |
-| 2 | Data kosong / email tidak valid | Ditolak: "Nama dan email yang valid wajib diisi." | Sesuai | ![](screenshots/p11-03-validasi-registrasi.png) |
-| 3 | Password kurang dari 8 karakter | Ditolak: "Password minimal 8 karakter." | Sesuai | ![](screenshots/p11-03-validasi-registrasi.png) |
-| 4 | Email sudah digunakan | "Email sudah terdaftar." | Sesuai | ![](screenshots/p11-04-email-duplikat.png) |
-| 5 | Registrasi valid | Data tersimpan; password berupa hash | Sesuai | ![](screenshots/p11-05-registrasi-berhasil.png) ![](screenshots/p11-06-hash-password.png) |
-| 6 | Login password salah | Ditolak dengan pesan umum | Sesuai | ![](screenshots/p11-07-login-gagal.png) |
-| 7 | Login benar | Session dibuat, dashboard terbuka | Sesuai | ![](screenshots/p11-08-login-dashboard.png) |
-| 8 | Dashboard tanpa login | Dialihkan ke halaman login | Sesuai | ![](screenshots/p11-09-akses-tanpa-login.png) |
-| 9 | Refresh dashboard | Status login tetap aktif | Sesuai | ![](screenshots/p11-10-refresh-dashboard.png) |
-| 10 | Logout lalu akses dashboard | Session berakhir; akses ditolak | Sesuai | ![](screenshots/p11-11-logout.png) |
-| 11 | Route tak terdaftar | 404 | Sesuai | ![](screenshots/p11-12-route-404.png) |
-| 12 | Role `user` membuka `/admin/kelola` | 403 | Sesuai | ![](screenshots/p11-13-role-403.png) |
-| 13 | Role `admin` membuka `/admin/kelola` | Daftar pengguna tampil | Sesuai | ![](screenshots/p11-14-admin-kelola.png) |
+| 1 | Akses `/auth/register` | Form registrasi tampil | Sesuai |
+| 2 | Data kosong / email tidak valid | Ditolak: "Nama dan email yang valid wajib diisi." | Sesuai |
+| 3 | Password kurang dari 8 karakter | Ditolak: "Password minimal 8 karakter." | Sesuai |
+| 4 | Email sudah digunakan | "Email sudah terdaftar." | Sesuai | 
+| 5 | Registrasi valid | Data tersimpan; password berupa hash | Sesuai |
+| 6 | Login password salah | Ditolak dengan pesan umum | Sesuai | 
+| 7 | Login benar | Session dibuat, dashboard terbuka | Sesuai | 
+| 8 | Dashboard tanpa login | Dialihkan ke halaman login | Sesuai | !
+| 9 | Refresh dashboard | Status login tetap aktif | Sesuai | 
+| 10 | Logout lalu akses dashboard | Session berakhir; akses ditolak | Sesuai |
+| 11 | Route tak terdaftar | 404 | Sesuai | 
+| 12 | Role `user` membuka `/admin/kelola` | 403 | Sesuai | 
+| 13 | Role `admin` membuka `/admin/kelola` | Daftar pengguna tampil | Sesuai | 14-admin-kelola.png) |
 
-Tambahan: struktur direktori ![](screenshots/p11-01-struktur-direktori.png), sidebar tamu ![](screenshots/p11-15-sidebar-tamu.png), sidebar login ![](screenshots/p11-16-sidebar-login.png), dan halaman profil ![](screenshots/p11-17-profil.png).
 
 ## 11.7 Catatan Keamanan yang Diterapkan
 - Password disimpan dengan `password_hash()` dan diperiksa dengan `password_verify()`.
