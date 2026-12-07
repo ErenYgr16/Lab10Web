@@ -15,6 +15,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
  $db = new Database();
  $pesan = $db->insertUser($nama, $email)
  ? "Data berhasil disimpan." : "Data gagal disimpan.";
+ } catch (mysqli_sql_exception $e) {
+ error_log($e->getMessage());
+ $pesan = ($e->getCode() === 1062)
+ ? "Email sudah terdaftar, gunakan email lain."
+ : "Gagal menyimpan: struktur tabel users tidak sesuai (periksa database.sql).";
  } catch (Throwable $e) {
  error_log($e->getMessage());
  $pesan = "Terjadi kesalahan saat menyimpan data.";

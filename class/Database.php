@@ -5,6 +5,8 @@ class Database
 
  public function __construct()
  {
+ // Error MySQLi dilempar sebagai exception (berlaku di semua versi PHP)
+ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
  require __DIR__ . '/../config.php';
  $this->conn = new mysqli(
  $config["host"], $config["username"],
@@ -28,12 +30,17 @@ class Database
  return $result->fetch_all(MYSQLI_ASSOC);
  }
 
+ // Dipakai latihan Praktikum 10 (tanpa password). Sejak Praktikum 11 kolom
+ // password_hash wajib terisi, sehingga akun dibuat dengan hash acak yang
+ // tidak dapat dipakai login. Untuk akun yang dapat login gunakan registerUser().
  public function insertUser($nama, $email)
  {
+ $hashAcak = password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
+ $role = "user";
  $stmt = $this->conn->prepare(
- "INSERT INTO users (nama, email) VALUES (?, ?)"
+ "INSERT INTO users (nama, email, password_hash, role) VALUES (?, ?, ?, ?)"
  );
- $stmt->bind_param("ss", $nama, $email);
+ $stmt->bind_param("ssss", $nama, $email, $hashAcak, $role);
  return $stmt->execute();
  }
 
@@ -42,6 +49,37 @@ class Database
  $stmt = $this->conn->prepare("DELETE FROM users WHERE id = ?");
  $stmt->bind_param("i", $id);
  return $stmt->execute();
+ }
+
+ // ---------- Autentikasi (Praktikum 11) ----------
+ public function findUserByEmail($email)
+ {
+ $stmt = $this->conn->prepare(
+ "SELECT id, nama, email, password_hash, role
+ FROM users WHERE email = ? LIMIT 1"
+ );
+ $stmt->bind_param("s", $email);
+ $stmt->execute();
+ $result = $stmt->get_result();
+ return $result->fetch_assoc() ?: null;
+ }
+
+ public function registerUser($nama, $email, $passwordHash)
+ {
+ $role = "user";
+ $stmt = $this->conn->prepare(
+ "INSERT INTO users (nama, email, password_hash, role)
+ VALUES (?, ?, ?, ?)"
+ );
+ $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
+ return $stmt->execute();
+ }
+
+ // Daftar pengguna beserta role (tanpa password_hash) untuk halaman admin
+ public function getAllUsersWithRole()
+ {
+ $result = $this->conn->query("SELECT id, nama, email, role FROM users ORDER BY id");
+ return $result->fetch_all(MYSQLI_ASSOC);
  }
 
  // ---------- Kategori (Pengayaan D) ----------

@@ -15,8 +15,15 @@ try {
  if ($nama === "" || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
  $pesan = "Gagal: nama wajib diisi dan email harus valid.";
  } else {
+ try {
  $pesan = $db->insertUser($nama, $email)
  ? "Berhasil: data user ditambahkan." : "Gagal: data tidak tersimpan.";
+ } catch (mysqli_sql_exception $ex) {
+ error_log($ex->getMessage());
+ $pesan = ($ex->getCode() === 1062)
+ ? "Gagal: email sudah terdaftar."
+ : "Gagal: struktur tabel users tidak sesuai (periksa database.sql).";
+ }
  }
  } elseif ($aksi === "delete") {
  $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);

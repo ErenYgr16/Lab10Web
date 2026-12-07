@@ -1,5 +1,5 @@
 <h2>Daftar Kategori</h2>
-<a href="/lab10_php_oop/kategori/tambah">Tambah Kategori</a>
+<?php if (Auth::check()): ?><a href="/lab10_php_oop/kategori/tambah">Tambah Kategori</a><?php endif; ?>
 <?php
 try {
  $db = new Database();
@@ -11,7 +11,8 @@ try {
 }
 ?>
 <table>
-<tr><th>ID</th><th>Nama</th><th>Aksi</th></tr>
+<?php $login = Auth::check(); ?>
+<tr><th>ID</th><th>Nama</th><?php if ($login): ?><th>Aksi</th><?php endif; ?></tr>
 <?php if (!$daftar): ?>
 <tr><td colspan="3">Belum ada kategori.</td></tr>
 <?php endif; ?>
@@ -19,14 +20,14 @@ try {
 <tr>
  <td><?= (int)$k["id"] ?></td>
  <td><?= htmlspecialchars($k["nama"], ENT_QUOTES, "UTF-8") ?></td>
- <td>
+ <?php if ($login): ?><td>
  <a href="/lab10_php_oop/kategori/ubah?id=<?= (int)$k["id"] ?>">Ubah</a>
  <form method="post" action="/lab10_php_oop/kategori/hapus" class="inline"
  onsubmit="return confirm('Hapus kategori ini?');">
  <input type="hidden" name="id" value="<?= (int)$k["id"] ?>">
  <button type="submit">Hapus</button>
  </form>
- </td>
+ </td><?php endif; ?>
 </tr>
 <?php endforeach; ?>
 </table>

@@ -1,5 +1,5 @@
 <h2>Daftar Artikel</h2>
-<a href="/lab10_php_oop/artikel/tambah">Tambah Artikel</a>
+<?php if (Auth::check()): ?><a href="/lab10_php_oop/artikel/tambah">Tambah Artikel</a><?php endif; ?>
 <?php
 try {
  $db = new Database();
@@ -12,7 +12,8 @@ try {
 function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, "UTF-8"); }
 ?>
 <table>
-<tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Status</th><th>Tag</th><th>Aksi</th></tr>
+<?php $login = Auth::check(); ?>
+<tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Status</th><th>Tag</th><?php if ($login): ?><th>Aksi</th><?php endif; ?></tr>
 <?php if (!$daftar): ?>
 <tr><td colspan="6">Belum ada artikel.</td></tr>
 <?php endif; ?>
@@ -23,14 +24,14 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, "UTF-8"); }
  <td><?= h($a["kategori"] ?? "-") ?></td>
  <td><?= h($a["status"]) ?></td>
  <td><?= h($a["tag"]) ?></td>
- <td>
+ <?php if ($login): ?><td>
  <a href="/lab10_php_oop/artikel/ubah?id=<?= (int)$a["id"] ?>">Ubah</a>
  <form method="post" action="/lab10_php_oop/artikel/hapus" class="inline"
  onsubmit="return confirm('Hapus artikel ini?');">
  <input type="hidden" name="id" value="<?= (int)$a["id"] ?>">
  <button type="submit">Hapus</button>
  </form>
- </td>
+ </td><?php endif; ?>
 </tr>
 <?php endforeach; ?>
 </table>
