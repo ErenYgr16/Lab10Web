@@ -1,4 +1,5 @@
 # Lab10Web - Praktikum 10: PHP OOP dan Framework Modular
+<<<<<<< HEAD
 
 Nama : (isi nama)
 NIM  : (isi NIM)
@@ -100,6 +101,11 @@ Browser -> Apache + .htaccess -> index.php (router)
 ## 8. Langkah Praktikum
 
 ### 8.1 Class dan Object (`mobil.php`)
+=======
+## 1. Langkah Praktikum
+
+### 2 Class dan Object (`mobil.php`)
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 Membuat class `Mobil` dengan property private (`warna`, `merk`, `harga`), constructor, `gantiWarna()`, dan `tampilkanInfo()`. Dua object (`$mobilA`, `$mobilB`) dibuat untuk membuktikan object bersifat independen.
 
 ![Class Mobil](screenshots/01-class-mobil.png)
@@ -108,19 +114,31 @@ Membuat class `Mobil` dengan property private (`warna`, `merk`, `harga`), constr
 
 ![Latihan 1 Mahasiswa](screenshots/02-latihan1-mahasiswa.png)
 
+<<<<<<< HEAD
 ### 8.2 Class Form (`class/Form.php`)
+=======
+### 3 Class Form (`class/Form.php`)
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 Class `Form` menyimpan daftar field dan menampilkan form lewat `displayForm()`. Tipe field: text, textarea, select, radio, checkbox, password, dan date. Seluruh nilai di-escape dengan `htmlspecialchars`.
 
 ![Kode class Form](screenshots/03-class-form-kode.png)
 
+<<<<<<< HEAD
 ### 8.3 Penggunaan Form (`form_input.php`)
+=======
+### 4 Penggunaan Form (`form_input.php`)
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 ![Penggunaan Form](screenshots/04-form-input.png)
 
 **Latihan 2** (`form_latihan2.php`): menambahkan field tanggal lahir (`date`), atribut `required`, nilai default, serta halaman penerima POST yang menampilkan kembali data dengan escaping HTML (termasuk checkbox multi-nilai).
 
 ![Latihan 2 Form](screenshots/05-latihan2-form.png)
 
+<<<<<<< HEAD
 ### 8.4 Class Database dan Koneksi
+=======
+### 5 Class Database dan Koneksi
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 Class `Database` (MySQLi) memuat konfigurasi dari `config.php`, memakai prepared statement untuk operasi yang menerima input, dan melempar `RuntimeException` bila koneksi gagal.
 
 ![Koneksi database berhasil](screenshots/06-koneksi-database.png)
@@ -132,10 +150,17 @@ Class `Database` (MySQLi) memuat konfigurasi dari `config.php`, memakai prepared
 **Mengapa input tidak boleh langsung digabungkan ke string SQL?**
 Input pengguna dapat berisi potongan perintah SQL. Jika digabungkan langsung ke query, potongan tersebut ikut dieksekusi (SQL injection). Pada prepared statement, struktur query dan nilai dikirim terpisah sehingga nilai selalu diperlakukan sebagai data.
 
+<<<<<<< HEAD
 ### 8.5 Integrasi Form dan Database (`form_user.php`)
 ![Integrasi Form dan Database](screenshots/08-form-user.png)
 
 ### 8.6 Kerangka Aplikasi Modular
+=======
+### 6 Integrasi Form dan Database (`form_user.php`)
+![Integrasi Form dan Database](screenshots/08-form-user.png)
+
+### 7 Kerangka Aplikasi Modular
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 Struktur direktori:
 
 ![Struktur direktori](screenshots/09-struktur-direktori.png)
@@ -144,11 +169,16 @@ Template bersama (`header.php`, `sidebar.php`, `footer.php`):
 
 ![Template](screenshots/10-template.png)
 
+<<<<<<< HEAD
 ### 8.7 Routing dan URL Rewrite
+=======
+### 8 Routing dan URL Rewrite
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 `index.php` membaca `PATH_INFO`, memecahnya menjadi modul dan halaman, lalu mencocokkannya dengan whitelist `$routes`. `.htaccess` meneruskan URL yang bukan file/direktori ke `index.php`.
 
 ![Kode router](screenshots/11-router-kode.png)
 
+<<<<<<< HEAD
 Pengujian routing:
 
 | Pengujian | Hasil yang diharapkan | Screenshot |
@@ -171,10 +201,17 @@ Seluruh operasi CRUD berjalan melalui class `Form` dan `Database`, template bers
 | Modul kategori | ![](screenshots/21-kategori.png) |
 
 ### 8.9 Latihan Pengayaan
+=======
+### 9 Tugas Integrasi Utama: CRUD
+Seluruh operasi CRUD berjalan melalui class `Form` dan `Database`, template bersama, serta routing whitelist.
+
+### 10 Latihan Pengayaan
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
 - **A.** `produk.php`: class `Produk` (kode, nama, harga, stok) dengan visibility private dan method `ubahHarga()`, `tambahStok()`, `tampilkanInfo()`.
 - **B.** Form artikel (judul, kategori, status, tag, isi) dengan validasi server-side dan data input yang tetap tampil saat terjadi kesalahan.
 - **C.** Method artikel pada `Database` (baca, insert, update, delete) dengan prepared statement; diuji dengan tanda kutip dan karakter khusus.
 - **D.** Modul kategori (index, tambah, ubah) pada whitelist, menu kategori pada sidebar, dan route tidak valid menghasilkan 404.
+<<<<<<< HEAD
 
 ## 9. Kendala dan Solusi
 | No | Kendala | Penyebab | Solusi |
@@ -193,3 +230,5 @@ Contoh kendala yang umum:
 
 ## 10. Kesimpulan
 (Tuliskan kesimpulan singkat: manfaat OOP dan class library, peran front controller dan whitelist routing, serta pentingnya prepared statement.)
+=======
+>>>>>>> 6f7daf6c6a0af9f4d61195bc64058e98e116e554
