@@ -146,12 +146,12 @@ Template bersama (`header.php`, `sidebar.php`, `footer.php`):
 
 Pengujian routing:
 
-| Pengujian | Hasil yang diharapkan | Screenshot |
+| Pengujian | Hasil yang diharapkan | 
 |---|---|---|
-| `/lab10_php_oop/artikel/index` | Daftar artikel tampil | ![](screenshots/12-route-artikel-index.png) |
-| `/lab10_php_oop/artikel/tambah` | Form tambah tampil | ![](screenshots/13-route-artikel-tambah.png) |
-| `/lab10_php_oop/artikel/ubah?id=1` | Form ubah terisi data | ![](screenshots/14-route-artikel-ubah.png) |
-| `/lab10_php_oop/admin/rahasia` | Pesan 404 | ![](screenshots/15-route-404.png) |
+| `/lab10_php_oop/artikel/index` | Daftar artikel tampil | 
+| `/lab10_php_oop/artikel/tambah` | Form tambah tampil | 
+| `/lab10_php_oop/artikel/ubah?id=1` | Form ubah terisi data | 
+| `/lab10_php_oop/admin/rahasia` | Pesan 404 |
 
 ### 8.8 Tugas Integrasi Utama: CRUD
 Seluruh operasi CRUD berjalan melalui class `Form` dan `Database`, template bersama, serta routing whitelist.
