@@ -17,6 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
  if ($user && password_verify($password, $user["password_hash"])) {
  session_regenerate_id(true);
+ unset($_SESSION["csrf_token"]); // token baru untuk sesi login ini
  $_SESSION["user"] = [
  "id" => (int) $user["id"],
  "nama" => $user["nama"],

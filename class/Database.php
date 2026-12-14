@@ -82,6 +82,52 @@ class Database
  return $result->fetch_all(MYSQLI_ASSOC);
  }
 
+ // ---------- API (Praktikum 12) ----------
+ // $conn bersifat protected, sehingga endpoint memakai method publik berikut.
+ public function getAllArticles()
+ {
+ $result = $this->conn->query(
+ "SELECT a.id, a.judul, a.isi, a.kategori_id, k.nama AS kategori,
+ a.status, a.tag, a.created_at
+ FROM artikel a LEFT JOIN kategori k ON k.id = a.kategori_id
+ ORDER BY a.id DESC"
+ );
+ return $result->fetch_all(MYSQLI_ASSOC);
+ }
+
+ public function getArticle($id)
+ {
+ $stmt = $this->conn->prepare(
+ "SELECT a.id, a.judul, a.isi, a.kategori_id, k.nama AS kategori,
+ a.status, a.tag, a.created_at
+ FROM artikel a LEFT JOIN kategori k ON k.id = a.kategori_id
+ WHERE a.id = ?"
+ );
+ $stmt->bind_param("i", $id);
+ $stmt->execute();
+ return $stmt->get_result()->fetch_assoc() ?: null;
+ }
+
+ // Mengembalikan ID baris baru (insert_id)
+ public function createArticle($judul, $isi, $kategoriId, $status, $tag)
+ {
+ $stmt = $this->conn->prepare(
+ "INSERT INTO artikel (judul, isi, kategori_id, status, tag) VALUES (?, ?, ?, ?, ?)"
+ );
+ $stmt->bind_param("ssiss", $judul, $isi, $kategoriId, $status, $tag);
+ $stmt->execute();
+ return $stmt->insert_id;
+ }
+
+ // Mengembalikan jumlah baris yang terhapus (affected_rows)
+ public function deleteArticle($id)
+ {
+ $stmt = $this->conn->prepare("DELETE FROM artikel WHERE id = ?");
+ $stmt->bind_param("i", $id);
+ $stmt->execute();
+ return $stmt->affected_rows;
+ }
+
  // ---------- Kategori (Pengayaan D) ----------
  public function getAllKategori()
  {

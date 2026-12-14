@@ -5,6 +5,7 @@
 <a href="/lab10_php_oop/artikel/index">Daftar Artikel</a>
 <a href="/lab10_php_oop/artikel/tambah">Tambah Artikel</a>
 <a href="/lab10_php_oop/kategori/index">Daftar Kategori</a>
+<a href="/lab10_php_oop/artikel/api-demo">Demo API</a>
 <a href="/lab10_php_oop/kategori/tambah">Tambah Kategori</a>
 <?php if ((Auth::user()["role"] ?? "") === "admin"): ?>
 <a href="/lab10_php_oop/admin/kelola">Kelola Pengguna</a>
@@ -13,6 +14,7 @@
 <?php else: ?>
 <a href="/lab10_php_oop/artikel/index">Daftar Artikel</a>
 <a href="/lab10_php_oop/kategori/index">Daftar Kategori</a>
+<a href="/lab10_php_oop/artikel/api-demo">Demo API</a>
 <a href="/lab10_php_oop/auth/login">Login</a>
 <a href="/lab10_php_oop/auth/register">Registrasi</a>
 <?php endif; ?>

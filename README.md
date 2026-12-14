@@ -1,8 +1,6 @@
 # Lab10Web - Praktikum 10 dan 11: PHP OOP, Framework Modular, dan Autentikasi
 
-Nama : (isi nama)
-NIM  : (isi NIM)
-Kelas: (isi kelas)
+
 Mata Kuliah: Pemrograman Web
 
 ## 1. Deskripsi Project

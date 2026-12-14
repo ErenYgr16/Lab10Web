@@ -15,3 +15,10 @@ button { padding: 6px 14px; cursor: pointer; }
 .alert.sukses { background: #e3f6e8; color: #1b5e20; }
 .alert.gagal { background: #fdecea; color: #b71c1c; }
 .inline { display: inline; }
+.artikel-item { border: 1px solid #cfd8dc; border-radius: 4px; padding: 10px 14px; margin: 10px 0; }
+.artikel-item h3 { margin: 0 0 4px; }
+.artikel-item .meta { color: #607d8b; font-size: 13px; margin: 0 0 6px; }
+.tombol-aksi button { margin-right: 6px; }
+#pesan-api.sukses { color: #1b5e20; }
+#pesan-api.gagal { color: #b71c1c; }
+#api-demo label { display: inline-block; margin-top: 8px; }
