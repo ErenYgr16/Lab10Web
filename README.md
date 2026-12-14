@@ -1,7 +1,4 @@
-# Lab10Web - Praktikum 10 dan 11: PHP OOP, Framework Modular, dan Autentikasi
-
-
-Mata Kuliah: Pemrograman Web
+# Lab10Web - Praktikum 10, 11, dan 12: PHP OOP, Autentikasi, dan Integrasi API
 
 ## 1. Deskripsi Project
 Project ini merupakan hasil Praktikum 10 yang membahas PHP OOP: class, object, class library (`Form` dan `Database`), serta kerangka aplikasi modular dengan front controller, routing whitelist, template bersama, dan URL rewrite melalui `.htaccess`. Aplikasi CRUD yang dibuat adalah **Artikel** dan **Kategori**.
@@ -311,3 +308,115 @@ Tambahan: struktur direktori ![](screenshots/p11-01-struktur-direktori.png), sid
 | 2 | Form user Praktikum 10 gagal menyimpan setelah tabel diubah | Kolom `password_hash` NOT NULL tanpa nilai default | `insertUser()` menyimpan hash acak; akun yang bisa login dibuat via `registerUser()` |
 | 3 | 404 pada `/Lab10Web/auth/login` | Nama folder berbeda dengan URL pada modul | Ganti `/Lab10Web` dengan `/lab10_php_oop` di seluruh redirect dan tautan |
 | 4 | Akun lama tidak bisa login | Akun dari Praktikum 10 tidak memiliki password | Hapus akun lama atau daftarkan ulang lewat halaman Registrasi |
+
+
+---
+
+# Praktikum 12: Integrasi API dan Web Dinamis
+
+Melanjutkan project yang sama (`lab10_php_oop`). CRUD (Praktikum 10) dan autentikasi (Praktikum 11) tetap dipertahankan. Ditambahkan REST API untuk resource **artikel**, halaman yang mengambil/mengirim data dengan **Fetch (AJAX)** tanpa reload, dan perlindungan endpoint tulis (login + CSRF). Laporan lengkap: [`LAPORAN_Praktikum12.md`](LAPORAN_Praktikum12.md).
+
+```bash
+git checkout -b praktikum-12
+git add . && git commit -m "Praktikum 12: REST API, JSON, dan Fetch/AJAX"
+git push origin praktikum-12
+```
+
+## 12.1 Perubahan pada Project
+| File | Status | Keterangan |
+|---|---|---|
+| `api/artikel.php` | Baru | Endpoint REST (GET, POST, PUT, PATCH, DELETE) yang mengirim JSON murni |
+| `assets/js/artikel-api.js` | Baru | Fetch: memuat daftar, kirim form, ubah, ubah status, hapus |
+| `module/artikel/api-demo.php` | Baru | Halaman pemanggil API (route `artikel/api-demo`) |
+| `class/Database.php` | Diperluas | `getAllArticles()`, `getArticle()`, `createArticle()`, `deleteArticle()` (properti `$conn` tetap protected) |
+| `class/Auth.php` | Diperluas | `csrfToken()` dan `verifyCsrf()` |
+| `index.php` | Diperbarui | Route `artikel/api-demo` ditambahkan ke whitelist |
+| `module/auth/login.php` | Diperbarui | Token CSRF dibuat ulang setelah login |
+| `template/sidebar.php`, `assets/style.css` | Diperbarui | Menu "Demo API" dan gaya tampilan |
+
+## 12.2 Dokumentasi Endpoint
+Base URL: `http://localhost/lab10_php_oop/api/artikel.php`. Semua respons berupa JSON (`Content-Type: application/json; charset=utf-8`).
+
+| Method | URL | Akses | Sukses | Kemungkinan galat |
+|---|---|---|---|---|
+| GET | `/api/artikel.php` | Publik | 200 daftar artikel | 500 |
+| GET | `/api/artikel.php?id=N` | Publik | 200 satu artikel | 400 ID tidak valid, 404, 500 |
+| POST | `/api/artikel.php` | Login + CSRF | 201 + header `Location` | 400, 401, 403, 500 |
+| PUT | `/api/artikel.php?id=N` | Login + CSRF | 200 (ganti seluruh resource) | 400, 401, 403, 404, 500 |
+| PATCH | `/api/artikel.php?id=N` | Login + CSRF | 200 (ubah sebagian) | 400, 401, 403, 404, 500 |
+| DELETE | `/api/artikel.php?id=N` | Login + CSRF | 200 | 400, 401, 403, 404, 500 |
+| lainnya | | | | 405 + header `Allow` |
+
+**Request body (POST/PUT/PATCH)**, `Content-Type: application/json`:
+
+| Field | Tipe | Wajib | Aturan |
+|---|---|---|---|
+| `judul` | string | POST/PUT | tidak kosong, maksimal 200 karakter |
+| `isi` | string | POST/PUT | tidak kosong |
+| `kategori_id` | integer atau null | Tidak | harus ada di tabel `kategori` |
+| `status` | string | Tidak | `draft` (default) atau `publish` |
+| `tag` | array string | Tidak | subset dari `PHP`, `OOP`, `MySQL`, `Web` |
+
+Header untuk request tulis: `X-CSRF-Token: <token>` (diambil dari atribut `data-csrf` halaman `artikel/api-demo`) dan cookie session hasil login.
+
+**Contoh GET** (200):
+```json
+{"success":true,"count":1,"data":[{"id":1,"judul":"Belajar API","isi":"Isi artikel pertama","kategori_id":1,"kategori":"Teknologi","status":"publish","tag":["PHP","Web"],"created_at":"2026-12-14 05:45:34"}]}
+```
+**Contoh POST** (201), body `{"judul":"Belajar API","isi":"Isi artikel pertama","kategori_id":1,"status":"publish","tag":["PHP","Web"]}`:
+```json
+{"success":true,"message":"Artikel berhasil ditambahkan","id":1,"data":{"id":1,"judul":"Belajar API", "...":"..."}}
+```
+**Contoh galat**:
+```json
+{"success":false,"message":"Judul dan isi wajib diisi","errors":["Judul dan isi wajib diisi"]}   // 400
+{"success":false,"message":"Silakan login terlebih dahulu"}                                        // 401
+{"success":false,"message":"Token CSRF tidak valid"}                                               // 403
+{"success":false,"message":"Artikel tidak ditemukan"}                                              // 404
+{"success":false,"message":"Method tidak diizinkan"}                                               // 405
+{"success":false,"message":"Terjadi kesalahan pada server"}                                        // 500
+```
+
+## 12.3 Autentikasi dan Keamanan API
+- **Autentikasi:** method tulis memerlukan session login (Praktikum 11). Tanpa login endpoint membalas **401 JSON**, bukan redirect HTML.
+- **CSRF:** request tulis wajib menyertakan header `X-CSRF-Token` yang cocok dengan token di session (`hash_equals`), selain cookie session `HttpOnly` dan `SameSite=Lax`. Token salah/hilang menghasilkan 403.
+- **Validasi server:** tipe data, panjang, daftar nilai yang diizinkan, dan keberadaan kategori diperiksa di server.
+- **Prepared statement** pada semua query; ID divalidasi dengan `FILTER_VALIDATE_INT`.
+- **Error handling:** exception dicatat lewat `error_log()`, client hanya menerima pesan umum (500). `display_errors` dimatikan di endpoint agar JSON tidak rusak.
+- **Output aman:** `JSON_HEX_TAG` pada `json_encode`; di frontend data ditampilkan dengan `textContent`, bukan `innerHTML`.
+- Respons tidak memuat `password_hash` atau data sensitif.
+
+## 12.4 Cara Menjalankan
+1. Pastikan Praktikum 10 dan 11 berjalan (database `latihan_oop`, tabel `artikel`, `kategori`, `users`).
+2. Buka `http://localhost/lab10_php_oop/api/artikel.php` untuk melihat JSON.
+3. Buka `http://localhost/lab10_php_oop/artikel/api-demo` (menu **Demo API**). Login terlebih dahulu untuk menambah, mengubah, atau menghapus artikel.
+4. Jika nama folder project berbeda, ubah `$apiUrl` di `module/artikel/api-demo.php` dan prefix `/lab10_php_oop` pada `.htaccess`, `Auth.php`, dan modul lain.
+
+## 12.5 Pengujian
+
+
+| No | Skenario | Hasil yang diharapkan | Hasil |
+|---|---|---|---|
+| 1 | GET endpoint artikel | 200 dan JSON daftar artikel | Sesuai |
+| 2 | GET saat tabel kosong | `data` berupa array kosong | Sesuai |
+| 3 | POST tanpa judul/isi | 400 dan pesan validasi | Sesuai |
+| 4 | POST tanpa login | 401 JSON, bukan redirect | Sesuai |
+| 5 | POST valid setelah login | 201 dan data tersimpan | Sesuai |
+| 6 | Method tidak didukung | 405 | Sesuai |
+| 7 | Database tidak tersedia | 500 dengan pesan umum | Sesuai |
+| 8 | Fetch gagal jaringan | Pesan error tampil di halaman | Sesuai |
+| 9 | Data berisi karakter HTML | Tampil sebagai teks | Sesuai |
+| + | CSRF hilang/salah | 403 | Sesuai |
+| + | PUT, PATCH, DELETE, ID tidak valid/tidak ada | 200/400/404 | Sesuai |
+| + | CRUD dan login Praktikum 10-11 | Tetap berjalan | Sesuai |
+
+
+## 12.6 Kendala dan Debugging
+
+
+| No | Kendala | Penyebab | Solusi |
+|---|---|---|---|
+| 1 | `$db->conn` tidak dapat diakses dari endpoint | Properti `$conn` bersifat protected | Tambah method publik pada `Database` (`getAllArticles()`, `createArticle()`, dll) agar enkapsulasi tetap terjaga |
+| 2 | POST tanpa login justru mengembalikan halaman HTML login | `Auth::requireLogin()` melakukan redirect | Endpoint memakai `Auth::check()` dan membalas JSON 401 |
+| 3 | `Unexpected token '<' ... is not valid JSON` di Console | Respons berupa HTML (404/error PHP), prefix URL salah | Periksa URL di tab Network; nilai `$apiUrl` harus sesuai nama folder |
+| 4 | 403 "Token CSRF tidak valid" | Token tidak dikirim atau dibuat sebelum login | Muat ulang halaman `api-demo` setelah login agar mendapat token baru |
